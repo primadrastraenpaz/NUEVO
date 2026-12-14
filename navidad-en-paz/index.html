@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>navidad en paz · madrastra en paz</title>
+<meta name="description" content="Un kit para madrastras que quieren vivir estas fechas con más calma. Incluye un vídeo pensado para que lo vea tu pareja.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Karla:wght@400;500;700&family=Sacramento&display=swap" rel="stylesheet">
+<style>
+:root{
+  --crema:#FDF2E9;--lino:#FEF9F3;--arena:#F0DACE;
+  --ciruela:#3F2030;--vino-oscuro:#4D1C2E;--noche:#251118;
+  --vino:#7F2C2E;--granate:#741A3C;
+  --nude:#E7A8A7;--palo:#F7B4AF;--rosa-medio:#C36C73;--rosa-vino:#A64D5E;
+  --display:"Playfair Display",Georgia,serif;--cuerpo:"Karla",system-ui,sans-serif;--script:"Sacramento",cursive;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--cuerpo);color:var(--ciruela);background:var(--crema);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+
+/* botones */
+.btn{display:inline-flex;align-items:center;gap:.8em;font-family:var(--cuerpo);font-weight:700;font-size:1.05rem;letter-spacing:.02em;text-decoration:none;padding:1.05em 1.6em;background:var(--nude);color:var(--noche);border:0;transition:transform .25s ease, background .25s ease}
+.btn:hover{background:var(--palo);transform:translateY(-2px)}
+.btn .flecha{transition:transform .25s ease}
+.btn:hover .flecha{transform:translateX(5px)}
+.btn--vino{background:var(--vino);color:var(--crema)}
+.btn--vino:hover{background:var(--granate)}
+
+/* barra */
+.barra{position:absolute;top:0;left:0;right:0;z-index:5;padding:22px 0}
+.barra .wrap{display:flex;align-items:center;justify-content:space-between}
+.barra img{height:46px;width:auto}
+.barra a.mini{font-weight:700;font-size:.92rem;text-decoration:none;color:var(--crema);border-bottom:2px solid var(--nude);padding-bottom:2px}
+
+/* portada */
+.portada{position:relative;background:var(--noche);color:var(--crema);min-height:100vh;overflow:hidden;display:flex;align-items:center;padding:130px 0 80px}
+.portada .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;position:relative;z-index:2}
+.etiqueta{display:inline-block;font-weight:700;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--nude);margin-bottom:26px}
+.etiqueta::before{content:"";display:inline-block;width:34px;height:2px;background:var(--nude);vertical-align:middle;margin-right:12px}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(3rem,7.4vw,6.9rem);line-height:.98;letter-spacing:-.015em}
+h1 em{font-style:italic;color:var(--nude)}
+.portada p.sub{max-width:34em;margin-top:30px;font-size:1.12rem;color:rgba(253,242,233,.86)}
+.precio{display:flex;align-items:baseline;gap:18px;margin:38px 0 22px;flex-wrap:wrap}
+.precio .antes{font-family:var(--display);font-size:1.6rem;color:rgba(253,242,233,.5);text-decoration:line-through;text-decoration-color:var(--rosa-medio)}
+.precio .ahora{font-family:var(--display);font-size:3.4rem;line-height:1}
+.precio .nota{font-size:.9rem;color:var(--nude);font-weight:700;letter-spacing:.04em}
+.cuenta{margin-top:20px;font-size:.92rem;color:rgba(253,242,233,.7)}
+.cuenta b{color:var(--crema);font-weight:700}
+
+.foto-portada{position:relative;justify-self:end;width:100%;max-width:470px}
+.foto-portada .bloque{position:absolute;inset:10% -8% -7% 14%;background:var(--vino-oscuro)}
+.foto-marco{position:relative;width:100%;aspect-ratio:2/3;object-fit:cover;border:5px solid var(--nude)}
+.foto-portada .bloque2{position:absolute;width:42%;height:30%;left:-8%;bottom:8%;background:var(--rosa-medio)}
+.recorte{position:relative;filter:drop-shadow(5px 0 0 var(--nude)) drop-shadow(-5px 0 0 var(--nude)) drop-shadow(0 5px 0 var(--nude)) drop-shadow(0 -5px 0 var(--nude))}
+.firma{position:absolute;right:-4%;bottom:-2%;font-family:var(--script);font-size:4.2rem;color:var(--nude);transform:rotate(-8deg);z-index:3;line-height:1}
+
+/* franja prensa */
+.franja{background:var(--nude);color:var(--noche);overflow:hidden;white-space:nowrap;padding:18px 0;border-top:1px solid var(--noche)}
+.franja .pista{display:inline-flex;gap:56px;animation:desliza 32s linear infinite;padding-left:56px}
+.franja span{font-family:var(--display);font-size:1.35rem;letter-spacing:.01em}
+.franja span.pre{font-family:var(--cuerpo);font-weight:700;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;align-self:center}
+.franja i{font-style:normal;color:var(--vino)}
+@keyframes desliza{to{transform:translateX(-50%)}}
+
+/* comparativa */
+.seccion{padding:120px 0}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(2.4rem,5vw,4.4rem);line-height:1.02;letter-spacing:-.01em;color:var(--ciruela);max-width:15em}
+h2 em{font-style:italic;color:var(--vino)}
+.intro{max-width:40em;margin-top:22px;font-size:1.1rem}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:64px;align-items:stretch}
+.carta{position:relative;padding:44px 40px 0;display:flex;flex-direction:column}
+.carta h3{font-family:var(--display);font-weight:500;font-size:1.75rem;line-height:1.15;margin-bottom:24px}
+.carta ul{list-style:none;flex:1}
+.carta li{padding:15px 0 15px 34px;position:relative;border-top:1px solid currentColor;border-color:rgba(63,32,48,.18)}
+.carta li::before{position:absolute;left:0;top:15px;font-weight:700}
+.carta .resultado{margin:30px -40px 0;padding:24px 40px;font-size:1.02rem}
+.carta .resultado b{display:block;font-size:.76rem;letter-spacing:.2em;text-transform:uppercase;margin-bottom:6px}
+.carta--antes{background:var(--lino);border:1px solid var(--arena)}
+.carta--antes li::before{content:"·";font-size:1.6rem;line-height:.6;color:var(--rosa-medio)}
+.carta--antes .resultado{background:var(--arena)}
+.carta--antes .fotito{height:360px;margin:-44px -40px 34px;overflow:hidden}
+.carta--antes .fotito img{width:100%;height:100%;object-fit:cover;object-position:center 42%;filter:grayscale(1) sepia(.25) contrast(1.05)}
+.carta--despues{background:var(--vino-oscuro);color:var(--crema)}
+.carta--despues h3{color:var(--crema)}
+.carta--despues li{border-color:rgba(231,168,167,.28)}
+.carta--despues li::before{content:"✓";color:var(--nude);font-size:.95rem}
+.carta--despues .resultado{background:var(--nude);color:var(--noche)}
+.carta--despues .fotito{height:360px;margin:-44px -40px 34px;overflow:hidden}.carta--despues .fotito img{width:100%;height:100%;object-fit:cover;object-position:center 24%}
+
+.cta-centro{text-align:center;margin-top:70px}
+.cta-centro p{margin-top:14px;font-size:.92rem;color:var(--rosa-vino)}
+
+
+/* dentro */
+.oscura{background:var(--vino-oscuro);color:var(--crema)}
+.oscura h2{color:var(--crema)}.oscura h2 em{color:var(--nude)}
+.piezas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px;margin-top:56px}
+.pieza{background:var(--noche);padding:30px 28px 32px;border-top:4px solid var(--nude)}
+.pieza .num{font-family:var(--display);font-size:3.2rem;line-height:1;color:var(--nude)}
+.pieza h3{font-family:var(--display);font-weight:500;font-size:1.4rem;margin:14px 0 10px;color:var(--crema)}
+.pieza p{color:rgba(253,242,233,.8);font-size:.98rem}
+.pieza--regalo{background:var(--nude);color:var(--noche);border-color:var(--noche)}
+.pieza--regalo .num,.pieza--regalo h3{color:var(--noche)}.pieza--regalo p{color:var(--ciruela)}
+/* pareja */
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.marco{position:relative}
+.marco::before{content:"";position:absolute;inset:18px -18px -18px 18px;background:var(--rosa-medio)}
+.marco img{position:relative;width:100%;aspect-ratio:3/2;object-fit:cover;filter:sepia(.18)}
+.texto p{margin-top:18px;font-size:1.08rem;max-width:34em}
+/* quien */
+.quien{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;align-items:center}
+.marco--alto{max-width:400px;justify-self:center;width:100%}.marco--alto img{aspect-ratio:2/3;filter:none}.marco--alto::before{background:var(--nude)}
+.quien p{margin-top:18px;font-size:1.06rem;max-width:36em;color:rgba(253,242,233,.88)}
+.firma-texto{font-family:var(--script);font-size:3.4rem;color:var(--nude);line-height:1;margin-top:20px}
+/* precio final */
+.cierre{background:var(--noche);color:var(--crema);text-align:center}
+.cierre h2{color:var(--crema);margin:0 auto}.cierre h2 em{color:var(--nude)}
+.caja{max-width:560px;margin:50px auto 0;border:2px solid var(--nude);padding:40px 34px}
+.caja .antes{font-family:var(--display);font-size:1.6rem;color:rgba(253,242,233,.5);text-decoration:line-through;text-decoration-color:var(--rosa-medio)}
+.caja .ahora{font-family:var(--display);font-size:5rem;line-height:1;margin:6px 0 4px}
+.caja .nota{color:var(--nude);font-weight:700;font-size:.92rem;letter-spacing:.03em}
+.caja ul{list-style:none;text-align:left;margin:28px 0 30px}
+.caja li{padding:10px 0 10px 30px;position:relative;border-top:1px solid rgba(231,168,167,.25);font-size:.98rem}
+.caja li::before{content:"✓";position:absolute;left:0;color:var(--nude)}
+.garantia{margin-top:22px;font-size:.92rem;color:rgba(253,242,233,.75)}
+/* faq */
+.faq{max-width:780px}
+.faq details{border-top:1px solid rgba(63,32,48,.2);padding:22px 0}
+.faq details:last-child{border-bottom:1px solid rgba(63,32,48,.2)}
+.faq summary{font-family:var(--display);font-size:1.35rem;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px}
+.faq summary::after{content:"+";color:var(--vino);font-family:var(--cuerpo);font-weight:700}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin-top:12px;max-width:40em}
+.pie{background:var(--noche);color:rgba(253,242,233,.6);text-align:center;padding:40px 0;font-size:.85rem;border-top:1px solid rgba(231,168,167,.2)}
+.pie img{height:40px;width:auto;margin:0 auto 14px}
+@media (max-width:860px){.dos,.quien{grid-template-columns:1fr;gap:44px}.marco--alto{max-width:300px}.marco::before{inset:12px 0 -12px 12px}.caja{padding:32px 22px}.caja .ahora{font-size:4rem}}
+
+/* aparición */
+.aparece{opacity:0;transform:translateY(34px);transition:opacity .9s ease, transform .9s ease}
+.aparece.visto{opacity:1;transform:none}
+.retraso1{transition-delay:.12s}.retraso2{transition-delay:.24s}.retraso3{transition-delay:.36s}
+
+@media (max-width:860px){
+  .portada{padding:110px 0 60px}
+  .portada .wrap{grid-template-columns:1fr}
+  .foto-portada{justify-self:center;max-width:330px;margin-top:20px}
+  .duo{grid-template-columns:1fr}
+  .carta{padding:36px 26px 0}
+  .carta .resultado{margin:26px -26px 0;padding:22px 26px}
+  .carta--antes .fotito{margin:-36px -26px 28px}
+  .carta--despues .fotito{margin:-36px -26px 28px}
+  
+  .barra img{height:38px}
+}
+@media (prefers-reduced-motion:reduce){.franja .pista{animation:none}.aparece{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+
+<header class="barra">
+  <div class="wrap">
+    <img src="/img/logo-noche.webp" alt="madrastra en paz">
+    <a class="mini" href="https://pay.hotmart.com/E108872723L?checkoutMode=10&amp;src=web&amp;offDiscount=LANZAMIENTO">quiero navidad en paz</a>
+  </div>
+</header>
+
+<section class="portada">
+  <div class="wrap">
+    <div>
+      <span class="etiqueta aparece">kit para madrastras</span>
+      <h1 class="aparece retraso1">que estas navidades también haya <em>un sitio para ti</em></h1>
+      <p class="sub aparece retraso2">Navidad en Paz es un kit breve para madrastras que llegan a estas fechas con cansancio, con el calendario de las dos casas en la cabeza o con la sensación de quedarse en segundo plano. Trabajas lo que sí depende de ti y, además, tienes un vídeo pensado para que lo vea tu pareja.</p>
+      <div class="precio aparece retraso3">
+        <span class="antes">27 €</span>
+        <span class="ahora">12 €</span>
+        <span class="nota">precio de lanzamiento hasta nochebuena</span>
+      </div>
+      <a class="btn aparece retraso3" id="comprar" href="https://pay.hotmart.com/E108872723L?checkoutMode=10&amp;src=web&amp;offDiscount=LANZAMIENTO">quiero navidad en paz <span class="flecha">→</span></a>
+      <p class="cuenta aparece retraso3" id="cuenta"></p>
+    </div>
+    <div class="foto-portada aparece retraso2">
+      <div class="bloque"></div>
+      <div class="bloque2"></div>
+      <img class="foto-marco" src="/img/pri-retrato-foto.webp" alt="Pri dos Santos" width="800" height="1200">
+      <span class="firma">en paz</span>
+    </div>
+  </div>
+</section>
+
+<div class="franja" aria-label="Medios que han hablado de este trabajo">
+  <div class="pista">
+    <span class="pre">han hablado de este trabajo</span><span>el país <i>s moda</i></span><span>yo dona</span><span>¡hola!</span><span>telecinco</span><span>el diario vasco</span>
+    <span class="pre">han hablado de este trabajo</span><span>el país <i>s moda</i></span><span>yo dona</span><span>¡hola!</span><span>telecinco</span><span>el diario vasco</span>
+  </div>
+</div>
+
+<section class="seccion">
+  <div class="wrap">
+    <h2 class="aparece">dos maneras de llegar <em>al 7 de enero</em></h2>
+    <p class="intro aparece retraso1">Estas fechas concentran casi todo lo que pesa en una familia ensamblada: los turnos con la otra casa, las comidas familiares, las expectativas de unos y de otros. La diferencia suele estar en dónde pones tu energía.</p>
+
+    <div class="duo">
+      <article class="carta carta--antes aparece">
+        <div class="fotito"><img src="/img/pri-movil.webp" alt="" ></div>
+        <h3>cuando lo cargas todo tú</h3>
+        <ul>
+          <li>Organizas para que nadie se queje y te olvidas de lo que necesitas tú.</li>
+          <li>Vives pendiente de qué días tocan las criaturas y de lo que decida la otra casa.</li>
+          <li>Te callas lo que te duele para no estropear la cena.</li>
+          <li>Sientes que tu pareja no ve todo lo que sostienes.</li>
+          <li>Llegas a enero con agotamiento y algo de resentimiento.</li>
+        </ul>
+        <div class="resultado"><b>resultado</b>unas fiestas que se sobreviven más que se viven.</div>
+      </article>
+
+      <article class="carta carta--despues aparece retraso1">
+        <div class="fotito"><img src="/img/pri-cama-sonrie.webp" alt="" width="900" height="1350"></div>
+        <h3>cuando sabes dónde poner tu energía</h3>
+        <ul>
+          <li>Distingues lo que depende de ti de lo que no, y sueltas lo segundo.</li>
+          <li>Te reservas tiempo para ti, también en estas fechas.</li>
+          <li>Tienes recursos para regularte cuando algo te remueve.</li>
+          <li>Puedes tomar distancia de ciertas situaciones sin sentir culpa.</li>
+          <li>Tu pareja entiende mejor tu lugar, gracias al vídeo pensado para él.</li>
+        </ul>
+        <div class="resultado"><b>resultado</b>unas fiestas con más calma, aunque no todo salga perfecto.</div>
+      </article>
+    </div>
+
+    <div class="cta-centro aparece">
+      <a class="btn btn--vino" href="https://pay.hotmart.com/E108872723L?checkoutMode=10&amp;src=web&amp;offDiscount=LANZAMIENTO">quiero navidad en paz <span class="flecha">→</span></a>
+      <p>12 € hasta nochebuena · acceso inmediato</p>
+    </div>
+  </div>
+</section>
+
+
+<section class="seccion oscura">
+  <div class="wrap">
+    <h2 class="aparece">lo que hay <em>dentro del kit</em></h2>
+    <p class="intro aparece retraso1" style="color:rgba(253,242,233,.85)">Está pensado para usarlo en mitad de estas fechas, cuando no hay tiempo ni energía para sentarse a hacer un curso. Lo abres cuando lo necesitas y en pocos minutos tienes algo a lo que agarrarte.</p>
+    <div class="piezas">
+      <article class="pieza aparece"><div class="num">10</div><h3>audios cortos</h3><p>Uno para cada momento que suele remover más: celos, soledad, tristeza, rabia, culpa, rechazo o agotamiento. Los escuchas cuando la emoción aparece.</p></article>
+      <article class="pieza aparece retraso1"><div class="num">3'</div><h3>pista guiada para salir de la mesa</h3><p>Tres minutos para cuando necesitas levantarte de la comida familiar, respirar y volver con más calma.</p></article>
+      <article class="pieza aparece retraso2"><div class="num">1</div><h3>cuaderno en PDF</h3><p>Con un mensaje para tu pareja y frases para responder sin entrar en guerra, listas para cuando no te salen las palabras.</p></article>
+      <article class="pieza pieza--regalo aparece retraso3"><div class="num">+</div><h3>de regalo: un vídeo para tu pareja</h3><p>Pensado para que entienda mejor tu lugar en estas fechas, sin que tengas que explicárselo en mitad de una discusión.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="seccion">
+  <div class="wrap dos">
+    <div class="marco aparece"><img src="/img/pareja.webp" alt="Pri y Sergio"  width="1100" height="733"></div>
+    <div class="texto aparece retraso1">
+      <h2>que él también <em>lo entienda</em></h2>
+      <p>Muchas de las discusiones de estas fechas tienen poco que ver con la comida o con los turnos. Tienen que ver con sentir que tu pareja no ve lo que estás sosteniendo.</p>
+      <p>Por eso el kit incluye un vídeo para él. Lo puede ver solo, cuando quiera, sin que tengas que explicárselo tú otra vez.</p>
+    </div>
+  </div>
+</section>
+
+<section class="seccion oscura">
+  <div class="wrap quien">
+    <div class="marco marco--alto aparece"><img src="/img/pri-quien-foto.webp" alt="Pri dos Santos" width="900" height="1350"></div>
+    <div class="aparece retraso1">
+      <h2>soy pri, y <em>también soy madrastra</em></h2>
+      <p>Llevo siete años como madrastra. También soy hijastra y madre, así que conozco esta familia desde casi todos sus lugares.</p>
+      <p>Trabajo con inteligencia emocional, disciplina positiva y comunicación no violenta, y fundé Madrastra en Paz, una comunidad donde las madrastras dejan de sentirse solas con lo que viven.</p>
+      <p>Navidad en Paz recoge lo que me habría gustado tener en mis primeras navidades como madrastra.</p>
+      <div class="firma-texto">pri</div>
+    </div>
+  </div>
+</section>
+
+<section class="seccion cierre">
+  <div class="wrap">
+    <h2 class="aparece">estas navidades, <em>con más calma</em></h2>
+    <div class="caja aparece retraso1">
+      <div class="antes">27 €</div>
+      <div class="ahora">12 €</div>
+      <div class="nota">más de la mitad de descuento hasta nochebuena</div>
+      <ul>
+        <li>10 audios cortos para las emociones de estas fechas</li>
+        <li>Pista guiada de tres minutos para salir de la mesa</li>
+        <li>Cuaderno en PDF con mensaje para tu pareja y frases para responder sin entrar en guerra</li>
+        <li>De regalo: vídeo para tu pareja</li>
+        <li>Acceso inmediato en Hotmart</li>
+      </ul>
+      <a class="btn" href="https://pay.hotmart.com/E108872723L?checkoutMode=10&amp;src=web&amp;offDiscount=LANZAMIENTO">quiero navidad en paz <span class="flecha">→</span></a>
+      <p class="garantia">Tienes 15 días de garantía: si no te sirve, te devuelvo el dinero.</p>
+    </div>
+  </div>
+</section>
+
+<section class="seccion">
+  <div class="wrap faq">
+    <h2 class="aparece">preguntas <em>frecuentes</em></h2>
+    <div style="margin-top:40px">
+      <details><summary>¿cuánto tiempo necesito?</summary><p>Muy poco. Los audios son cortos y la pista guiada dura tres minutos. Está hecho para usarlo en mitad de las fiestas, no para estudiarlo antes.</p></details>
+      <details><summary>¿cómo lo recibo?</summary><p>Al pagar, Hotmart te envía un correo con el acceso. Puedes escucharlo desde el móvil cuando quieras.</p></details>
+      <details><summary>¿mi pareja tiene que hacer algo?</summary><p>Nada obligatorio. El vídeo es para él, y decides tú si se lo pasas y cuándo.</p></details>
+      <details><summary>¿hasta cuándo está a 12 €?</summary><p>Hasta el 24 de diciembre a las 23:59 (hora de Madrid). Después vuelve a su precio de 27 €.</p></details>
+      <details><summary>¿y si no me sirve?</summary><p>Tienes 15 días de garantía. Si no te ayuda, me escribes y te devuelvo el dinero.</p></details>
+    </div>
+    <div class="cta-centro aparece" style="text-align:left">
+      <a class="btn btn--vino" href="https://pay.hotmart.com/E108872723L?checkoutMode=10&amp;src=web&amp;offDiscount=LANZAMIENTO">quiero navidad en paz <span class="flecha">→</span></a>
+    </div>
+  </div>
+</section>
+
+<footer class="pie">
+  <img src="/img/logo-noche.webp" alt="madrastra en paz">
+  madrastra en paz · @pri.madrastraenpaz
+</footer>
+
+<script>
+(function(){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visto');io.unobserve(e.target)}})},{threshold:.15});
+  document.querySelectorAll('.aparece').forEach(function(el){io.observe(el)});
+  var fin=new Date('2026-12-24T23:59:00+01:00'), el=document.getElementById('cuenta');
+  function pinta(){var d=fin-new Date(); if(d<=0){el.textContent='';return}
+    var dias=Math.floor(d/864e5), h=Math.floor(d%864e5/36e5);
+    el.innerHTML='El precio de lanzamiento termina en <b>'+dias+' días y '+h+' horas</b>.'}
+  pinta(); setInterval(pinta,60000);
+})();
+</script>
+</body>
+</html>
